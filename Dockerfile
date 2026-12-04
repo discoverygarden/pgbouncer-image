@@ -10,7 +10,7 @@ ARG PGBOUNCER_SHA256=00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3
 # renovate: datasource=repology depName=alpine_3_24/postgresql16-client versioning=loose
 ARG PGCLIENT_VERSION=16.16-r0
 
-FROM alpine:3.24.4 AS build
+FROM alpine:3.25.0 AS build
 
 ARG PGBOUNCER_VERSION
 ARG PGBOUNCER_SHA256
@@ -31,7 +31,7 @@ install -D -m 644 etc/pgbouncer.ini /out/etc/pgbouncer/pgbouncer.ini
 install -d /out/var/log/pgbouncer
 EOS
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 ARG PGCLIENT_VERSION
 
