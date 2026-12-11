@@ -2,5 +2,24 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>discoverygarden/renovate-config"
+  ],
+  "customDatasources": {
+    "pgbouncer": {
+      "defaultRegistryUrlTemplate": "https://api.github.com/repos/pgbouncer/pgbouncer/releases?per_page=100",
+      "format": "json",
+      "transformTemplates": [
+        "{\"releases\": $[$contains(tag_name, /^pgbouncer_[0-9]+_[0-9]+_[0-9]+$/)].{\"version\": $replace($substringAfter(tag_name, \"pgbouncer_\"), \"_\", \".\"), \"releaseTimestamp\": published_at}, \"sourceUrl\": \"https://github.com/pgbouncer/pgbouncer\", \"homepage\": \"https://www.pgbouncer.org\"}"
+      ]
+    }
+  },
+  "packageRules": [
+    {
+      "description": "The source tarball checksum (PGBOUNCER_SHA256) has to be updated by hand, so never automerge.",
+      "matchDatasources": ["custom.pgbouncer"],
+      "automerge": false,
+      "prBodyNotes": [
+        "Update `PGBOUNCER_SHA256` before merging: `curl -s https://www.pgbouncer.org/downloads/files/{{{newVersion}}}/pgbouncer-{{{newVersion}}}.tar.gz.sha256`"
+      ]
+    }
   ]
 }
