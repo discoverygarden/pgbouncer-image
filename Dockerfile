@@ -7,7 +7,7 @@ ARG USER=pgbouncer
 # update PGBOUNCER_SHA256 in the same PR (the build fails until you do). Drop
 # the source build once Alpine packages >= 1.26.1.
 # renovate: datasource=custom.pgbouncer depName=pgbouncer
-ARG PGBOUNCER_VERSION=1.26.1
+ARG PGBOUNCER_VERSION=1.26.2
 ARG PGBOUNCER_SHA256=00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3f42d9
 # renovate: datasource=repology depName=alpine_3_24/postgresql16-client versioning=loose
 ARG PGCLIENT_VERSION=16.16-r0
